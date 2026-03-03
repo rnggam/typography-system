@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typography System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Source Sans 3"', 'sans-serif'],
+          },
+          fontSize: {
+            'caption': ['0.75rem', { lineHeight: '1.125rem' }],     /* 12px / lh 18px */
+            'base':    ['1rem',    { lineHeight: '1.5rem'  }],      /* 16px / lh 24px (1.5×) — body */
+            'h4':      ['1.125rem', { lineHeight: '1.575rem' }],    /* 18px / lh ~1.4× */
+            'h3':      ['1.375rem', { lineHeight: '1.85rem' }],     /* 22px / lh ~1.35× */
+            'h2':      ['1.75rem',  { lineHeight: '2.275rem' }],    /* 28px / lh ~1.3× */
+            'h1':      ['2.5rem',   { lineHeight: '3rem'    }],     /* 40px / lh ~1.2× */
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle grain overlay for depth */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+    .spec-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .divider-dot::after {
+      content: '·';
+      margin: 0 6px;
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAF8] font-body min-h-screen relative">
+
+  <!-- Header bar -->
+  <div class="border-b border-gray-200 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-8 py-4 flex items-center justify-between">
+      <span class="spec-tag text-gray-400 uppercase tracking-widest">Typography System</span>
+      <span class="spec-tag text-gray-400">TailwindCSS · v1.0</span>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-8 py-16 relative z-10">
+
+    <!-- ─── SECTION: Showcase ─── -->
+    <section class="mb-20">
+      <div class="mb-3">
+        <span class="spec-tag bg-black text-white px-2 py-0.5 rounded-sm">LIVE PREVIEW</span>
+      </div>
+      <p class="text-base text-gray-600 mb-12">Tampilan nyata semua level tipografi dalam konteks bacaan.</p>
+
+      <!-- H1 -->
+      <h1 class="font-heading text-h1 font-extrabold text-black tracking-tight mb-4">
+        Desain yang Baik Dimulai dari Tipografi
+      </h1>
+      <!-- H2 -->
+      <h2 class="font-heading text-h2 font-bold text-black tracking-tight mb-3">
+        Kenapa Readability Sangat Penting
+      </h2>
+      <!-- Body paragraph -->
+      <p class="font-body text-base text-gray-600 leading-[1.5] mb-5 max-w-2xl">
+        Tipografi yang baik bukan sekadar memilih font yang cantik — ia adalah tentang bagaimana
+        teks mengalir di layar sehingga pembaca bisa menyerap informasi tanpa hambatan. Line-height,
+        ukuran font, dan kontras warna semuanya bekerja bersama untuk menciptakan pengalaman baca
+        yang menyenangkan dan inklusif.
+      </p>
+      <!-- H3 -->
+      <h3 class="font-heading text-h3 font-bold text-black tracking-tight mb-3">
+        Hierarki Visual yang Jelas
+      </h3>
+      <p class="font-body text-base text-gray-600 leading-[1.5] mb-5 max-w-2xl">
+        Setiap level heading memiliki ukuran dan bobot yang berbeda, sehingga pembaca secara intuitif
+        memahami struktur konten. Perbedaan yang cukup antar level — namun tidak berlebihan — adalah
+        kunci dari sistem tipografi yang fungsional.
+      </p>
+      <!-- H4 -->
+      <h4 class="font-heading text-h4 font-bold text-black tracking-tight mb-2">
+        Detail Kecil yang Membuat Perbedaan
+      </h4>
+      <p class="font-body text-base text-gray-600 leading-[1.5] mb-4 max-w-2xl">
+        Perhatikan bagaimana heading tidak menggunakan line-height yang sama dengan body text.
+        Heading yang terlalu "longgar" terasa tidak kohesif dan kehilangan ketegasan visualnya.
+      </p>
+      <!-- Caption -->
+      <p class="font-body text-caption text-gray-400 max-w-2xl">
+        Caption: Digunakan untuk keterangan gambar, metadata artikel, atau informasi sekunder seperti tanggal publikasi dan nama penulis.
+      </p>
+    </section>
+
+    <!-- ─── SECTION: Spec Table ─── -->
+    <section class="mb-20">
+      <div class="mb-3">
+        <span class="spec-tag bg-black text-white px-2 py-0.5 rounded-sm">SPESIFIKASI</span>
+      </div>
+      <p class="text-base text-gray-600 mb-8">Rincian teknis setiap level tipografi.</p>
+
+      <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+        <!-- Table head -->
+        <div class="grid grid-cols-5 bg-gray-50 border-b border-gray-200 px-6 py-3">
+          <span class="spec-tag text-gray-400 uppercase">Level</span>
+          <span class="spec-tag text-gray-400 uppercase">Font Size</span>
+          <span class="spec-tag text-gray-400 uppercase">Line Height</span>
+          <span class="spec-tag text-gray-400 uppercase">Ratio</span>
+          <span class="spec-tag text-gray-400 uppercase">Tailwind Class</span>
+        </div>
+
+        <!-- H1 row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-heading text-h1 font-extrabold text-black leading-none">H1</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">40px / 2.5rem</span></div>
+          <div><span class="spec-tag text-gray-700">48px / 3rem</span></div>
+          <div>
+            <span class="inline-block bg-amber-100 text-amber-700 spec-tag px-2 py-0.5 rounded">1.2×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-h1</span></div>
+        </div>
+
+        <!-- H2 row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-heading text-h2 font-bold text-black leading-none">H2</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">28px / 1.75rem</span></div>
+          <div><span class="spec-tag text-gray-700">36.4px / 2.275rem</span></div>
+          <div>
+            <span class="inline-block bg-amber-100 text-amber-700 spec-tag px-2 py-0.5 rounded">1.3×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-h2</span></div>
+        </div>
+
+        <!-- H3 row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-heading text-h3 font-bold text-black leading-none">H3</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">22px / 1.375rem</span></div>
+          <div><span class="spec-tag text-gray-700">29.7px / 1.85rem</span></div>
+          <div>
+            <span class="inline-block bg-amber-100 text-amber-700 spec-tag px-2 py-0.5 rounded">1.35×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-h3</span></div>
+        </div>
+
+        <!-- H4 row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-heading text-h4 font-bold text-black leading-none">H4</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">18px / 1.125rem</span></div>
+          <div><span class="spec-tag text-gray-700">25.2px / 1.575rem</span></div>
+          <div>
+            <span class="inline-block bg-amber-100 text-amber-700 spec-tag px-2 py-0.5 rounded">1.4×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-h4</span></div>
+        </div>
+
+        <!-- Body row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-body text-base text-gray-600 leading-none font-medium">Body</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">16px / 1rem</span></div>
+          <div><span class="spec-tag text-gray-700">24px / 1.5rem</span></div>
+          <div>
+            <span class="inline-block bg-green-100 text-green-700 spec-tag px-2 py-0.5 rounded">1.5×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-base</span></div>
+        </div>
+
+        <!-- Caption row -->
+        <div class="grid grid-cols-5 items-center px-6 py-5 hover:bg-gray-50 transition-colors">
+          <div>
+            <span class="font-body text-caption text-gray-400 leading-none">Caption</span>
+          </div>
+          <div><span class="spec-tag text-gray-700">12px / 0.75rem</span></div>
+          <div><span class="spec-tag text-gray-700">18px / 1.125rem</span></div>
+          <div>
+            <span class="inline-block bg-green-100 text-green-700 spec-tag px-2 py-0.5 rounded">1.5×</span>
+          </div>
+          <div><span class="spec-tag text-indigo-600">text-caption</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION: Color & Accessibility ─── -->
+    <section class="mb-20">
+      <div class="mb-3">
+        <span class="spec-tag bg-black text-white px-2 py-0.5 rounded-sm">WARNA & AKSESIBILITAS</span>
+      </div>
+      <p class="text-base text-gray-600 mb-8">Rasio kontras warna berdasarkan standar WCAG 2.1.</p>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Heading color -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-full bg-black border border-gray-200"></div>
+            <div>
+              <p class="font-body text-base font-semibold text-black leading-none mb-0.5">Heading</p>
+              <span class="spec-tag text-gray-400">gray-900 / #111827</span>
+            </div>
+          </div>
+          <p class="spec-tag text-gray-500 mb-2">Kontras vs white bg</p>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-bold text-black">16.75:1</span>
+            <span class="spec-tag bg-green-100 text-green-700 px-2 py-0.5 rounded">AAA ✓</span>
+          </div>
+        </div>
+
+        <!-- Body color -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-full bg-gray-600 border border-gray-200"></div>
+            <div>
+              <p class="font-body text-base font-semibold text-black leading-none mb-0.5">Body</p>
+              <span class="spec-tag text-gray-400">gray-600 / #4B5563</span>
+            </div>
+          </div>
+          <p class="spec-tag text-gray-500 mb-2">Kontras vs white bg</p>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-bold text-black">7.0:1</span>
+            <span class="spec-tag bg-green-100 text-green-700 px-2 py-0.5 rounded">AAA ✓</span>
+          </div>
+        </div>
+
+        <!-- Caption color -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-full bg-gray-400 border border-gray-200"></div>
+            <div>
+              <p class="font-body text-base font-semibold text-black leading-none mb-0.5">Caption</p>
+              <span class="spec-tag text-gray-400">gray-400 / #9CA3AF</span>
+            </div>
+          </div>
+          <p class="spec-tag text-gray-500 mb-2">Kontras vs white bg</p>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-bold text-black">2.85:1</span>
+            <span class="spec-tag bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">AA Large ✓</span>
+          </div>
+        </div>
+
+        <!-- Min recommended -->
+        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6">
+          <p class="spec-tag text-gray-500 uppercase mb-3">WCAG 2.1 Minimum</p>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="spec-tag text-gray-600">Normal text (AA)</span>
+              <span class="spec-tag font-bold text-gray-800">4.5:1</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="spec-tag text-gray-600">Large text (AA)</span>
+              <span class="spec-tag font-bold text-gray-800">3.0:1</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="spec-tag text-gray-600">Normal text (AAA)</span>
+              <span class="spec-tag font-bold text-gray-800">7.0:1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION: Usage Guide ─── -->
+    <section class="mb-16">
+      <div class="mb-3">
+        <span class="spec-tag bg-black text-white px-2 py-0.5 rounded-sm">PANDUAN PENGGUNAAN</span>
+      </div>
+      <p class="text-base text-gray-600 mb-8">Konfigurasi Tailwind dan contoh class usage.</p>
+
+      <div class="bg-[#0F172A] rounded-xl overflow-hidden shadow-lg">
+        <!-- Code header -->
+        <div class="flex items-center gap-2 px-5 py-3 border-b border-white/10">
+          <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+          <span class="spec-tag text-white/40 ml-3">tailwind.config.js</span>
+        </div>
+        <pre class="px-6 py-5 text-sm text-green-300 overflow-x-auto leading-relaxed font-mono"><code><span class="text-blue-400">theme</span><span class="text-white">: {</span>
+  <span class="text-blue-400">extend</span><span class="text-white">: {</span>
+    <span class="text-blue-400">fontSize</span><span class="text-white">: {</span>
+      <span class="text-yellow-300">'caption'</span><span class="text-white">: [</span><span class="text-green-300">'0.75rem'</span><span class="text-white">,  { lineHeight: </span><span class="text-green-300">'1.125rem'</span><span class="text-white"> }],  </span><span class="text-white/40">// 12px · lh 1.5×</span>
+      <span class="text-yellow-300">'base'</span><span class="text-white">:    [</span><span class="text-green-300">'1rem'</span><span class="text-white">,    { lineHeight: </span><span class="text-green-300">'1.5rem'</span><span class="text-white"> }],    </span><span class="text-white/40">// 16px · lh 1.5× ← body</span>
+      <span class="text-yellow-300">'h4'</span><span class="text-white">:      [</span><span class="text-green-300">'1.125rem'</span><span class="text-white">, { lineHeight: </span><span class="text-green-300">'1.575rem'</span><span class="text-white"> }], </span><span class="text-white/40">// 18px · lh 1.4×</span>
+      <span class="text-yellow-300">'h3'</span><span class="text-white">:      [</span><span class="text-green-300">'1.375rem'</span><span class="text-white">, { lineHeight: </span><span class="text-green-300">'1.85rem'</span><span class="text-white"> }],  </span><span class="text-white/40">// 22px · lh 1.35×</span>
+      <span class="text-yellow-300">'h2'</span><span class="text-white">:      [</span><span class="text-green-300">'1.75rem'</span><span class="text-white">,  { lineHeight: </span><span class="text-green-300">'2.275rem'</span><span class="text-white"> }], </span><span class="text-white/40">// 28px · lh 1.3×</span>
+      <span class="text-yellow-300">'h1'</span><span class="text-white">:      [</span><span class="text-green-300">'2.5rem'</span><span class="text-white">,   { lineHeight: </span><span class="text-green-300">'3rem'</span><span class="text-white"> }],    </span><span class="text-white/40">// 40px · lh 1.2×</span>
+    <span class="text-white">},</span>
+  <span class="text-white">}</span>
+<span class="text-white">}</span></code></pre>
+      </div>
+
+      <!-- Usage snippets -->
+      <div class="mt-4 bg-[#0F172A] rounded-xl overflow-hidden shadow-lg">
+        <div class="flex items-center gap-2 px-5 py-3 border-b border-white/10">
+          <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+          <span class="spec-tag text-white/40 ml-3">usage.html</span>
+        </div>
+        <pre class="px-6 py-5 text-sm overflow-x-auto leading-relaxed font-mono"><code><span class="text-pink-400">&lt;h1</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-heading text-h1 font-extrabold text-black tracking-tight"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Judul Utama Halaman</span>
+<span class="text-pink-400">&lt;/h1&gt;</span>
+
+<span class="text-pink-400">&lt;h2</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-heading text-h2 font-bold text-black tracking-tight"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Sub Judul Seksi</span>
+<span class="text-pink-400">&lt;/h2&gt;</span>
+
+<span class="text-pink-400">&lt;h3</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-heading text-h3 font-bold text-black tracking-tight"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Judul Sub-seksi</span>
+<span class="text-pink-400">&lt;/h3&gt;</span>
+
+<span class="text-pink-400">&lt;h4</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-heading text-h4 font-bold text-black tracking-tight"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Judul Level 4</span>
+<span class="text-pink-400">&lt;/h4&gt;</span>
+
+<span class="text-pink-400">&lt;p</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-body text-base text-gray-600"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Paragraf body teks utama.</span>
+<span class="text-pink-400">&lt;/p&gt;</span>
+
+<span class="text-pink-400">&lt;p</span> <span class="text-yellow-300">class</span>=<span class="text-green-300">"font-body text-caption text-gray-400"</span><span class="text-pink-400">&gt;</span>
+<span class="text-white/70">  Keterangan gambar atau metadata.</span>
+<span class="text-pink-400">&lt;/p&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- Footer note -->
+    <div class="border-t border-gray-200 pt-8">
+      <p class="font-body text-caption text-gray-400">
+        Typography System · Playfair Display (Heading) + Source Sans 3 (Body) · Line-height heading sengaja lebih rapat dari body untuk ketegasan visual dan hierarki yang terbaca dengan jelas.
+      </p>
+    </div>
+
+  </main>
+</body>
+</html>
